@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Guia: gerar o APK da Agenda Escolar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font:16px/1.6 "Segoe UI",system-ui,sans-serif;max-width:820px;margin:0 auto;padding:24px 18px 60px;color:#12304d;background:#f4f9fe}
+h1{color:#1a62bd;margin-bottom:4px}h2{color:#1a62bd;border-bottom:2px solid #cfe2f5;padding-bottom:4px;margin-top:36px}h3{margin-bottom:4px}
+code,pre{background:#e3effa;border-radius:6px;font-family:Consolas,monospace}code{padding:1px 6px}pre{padding:12px;overflow-x:auto}
+.box{background:#fff;border-left:5px solid #2a7de1;padding:10px 16px;border-radius:8px;margin:14px 0}
+.warn{border-color:#f09a3e;background:#fff8ee}
+td,th{border:1px solid #cfe2f5;padding:6px 10px;text-align:left}table{border-collapse:collapse;background:#fff}
+</style></head><body>
+<h1>Guia: transformar a Agenda Escolar em APK</h1>
+<p>Passo a passo para gerar o aplicativo Android (.apk) usando o Android Studio. Tempo estimado: 30 a 60 minutos na primeira vez, quase todo gasto em downloads.</p>
+
+<div class="box"><b>Resumo.</b> O projeto já vem pronto, com a Agenda Escolar embutida em um app Android (tecnologia Capacitor). Você só precisa instalar o Android Studio, abrir a pasta <code>android</code> e mandar gerar o APK. <b>Não é preciso instalar Node.js nem programar nada.</b></div>
+
+<h2>1. O que você precisa</h2>
+<table><tr><th>Item</th><th>Detalhe</th></tr>
+<tr><td>Computador</td><td>Windows 10/11, macOS ou Linux, com pelo menos 8 GB de RAM e cerca de 10 GB livres no disco</td></tr>
+<tr><td>Internet</td><td>Estável. O Android Studio baixa vários GB na primeira vez</td></tr>
+<tr><td>Android Studio</td><td>Versão recente (gratuito), em <b>developer.android.com/studio</b></td></tr>
+<tr><td>Celular Android</td><td>Android 7.0 ou mais novo (para instalar o APK)</td></tr></table>
+
+<h2>2. Instalar o Android Studio</h2>
+<ol>
+<li>Acesse <b>developer.android.com/studio</b> e baixe o instalador para o seu sistema.</li>
+<li>Execute o instalador e aceite as opções padrão (Next, Next, Install).</li>
+<li>Ao abrir pela primeira vez, escolha <b>Standard</b> no assistente de instalação. Ele baixa o Android SDK e as ferramentas. Aguarde terminar e clique em <b>Finish</b>.</li>
+</ol>
+
+<h2>3. Abrir o projeto</h2>
+<ol>
+<li>Extraia o arquivo <b>Agenda-Escolar-AndroidStudio.zip</b> em uma pasta simples, sem acentos ou espaços no caminho. Exemplo: <code>C:\projetos\agenda</code>.</li>
+<li>No Android Studio, clique em <b>Open</b> (ou <b>File &gt; Open</b>).</li>
+<li>Selecione a pasta <code>android</code>, que fica dentro da pasta extraída. <b>Importante: abra a pasta <code>android</code>, não a pasta de fora.</b> O Android Studio mostra um ícone de robozinho verde nessa pasta.</li>
+<li>Se perguntar "Trust this project?", clique em <b>Trust Project</b>.</li>
+<li>Aguarde a sincronização (Gradle Sync). A barra de progresso fica no canto inferior direito, e a primeira vez demora de 5 a 20 minutos. Está pronto quando aparece "Gradle sync finished" ou a barra some.</li>
+</ol>
+<div class="box warn"><b>Pasta node_modules.</b> Ela fica ao lado da pasta <code>android</code> e é necessária para o projeto compilar. Não apague nem mova.</div>
+
+<h2>4. Gerar o APK</h2>
+<ol>
+<li>No menu superior, clique em <b>Build &gt; Build Bundle(s) / APK(s) &gt; Build APK(s)</b>.</li>
+<li>Aguarde alguns minutos. Quando terminar, aparece no canto inferior direito a mensagem "APK(s) generated successfully".</li>
+<li>Clique em <b>locate</b> nessa mensagem. O arquivo é o <code>app-debug.apk</code>.</li>
+<li>Se você perdeu a mensagem, o arquivo fica em: <code>android/app/build/outputs/apk/debug/app-debug.apk</code></li>
+</ol>
+
+<h2>5. Instalar no celular</h2>
+<h3>Opção A: enviar o arquivo</h3>
+<ol>
+<li>Envie o <code>app-debug.apk</code> para o celular (WhatsApp, Google Drive, e-mail ou cabo USB).</li>
+<li>No celular, toque no arquivo para abrir.</li>
+<li>Se o Android pedir, permita "Instalar apps desconhecidos" para o aplicativo que você usou (Chrome, Arquivos, WhatsApp).</li>
+<li>Toque em <b>Instalar</b>. Se o Google Play Protect avisar que o app não é conhecido, escolha <b>Instalar mesmo assim</b>. O aviso aparece porque o app não está na loja.</li>
+</ol>
+<h3>Opção B: instalar direto pelo Android Studio</h3>
+<ol>
+<li>No celular, ative as <b>Opções do desenvolvedor</b>: em Configurações &gt; Sobre o telefone, toque 7 vezes em "Número da versão".</li>
+<li>Nas Opções do desenvolvedor, ative <b>Depuração USB</b> e conecte o celular ao computador por cabo.</li>
+<li>No Android Studio, selecione seu celular na barra superior e clique no botão verde <b>Run</b> (triângulo).</li>
+</ol>
+
+<h2>6. Passar o app para a turma</h2>
+<p>Basta enviar o <code>app-debug.apk</code> para os colegas (grupo da turma, Drive etc.) e cada um instala como na seção 5. Cada pessoa tem a própria agenda salva no aparelho. Para trocar provas e trabalhos, use o botão <b>Compartilhar</b> dentro do app: ele gera um código que o colega cola em <b>Importar agenda</b>.</p>
+
+<h2>7. Alterar o app depois</h2>
+<p>A agenda inteira está em um único arquivo: <code>www/index.html</code>. Para mudar algo:</p>
+<ol>
+<li>Edite o arquivo <code>www/index.html</code> (ou peça a mudança ao Claude e substitua o arquivo).</li>
+<li>Copie o conteúdo novo para <code>android/app/src/main/assets/public/index.html</code>, substituindo o arquivo que está lá. (Se você tiver o Node.js instalado, basta rodar <code>npx cap sync android</code> na pasta de fora, que faz essa cópia sozinho.)</li>
+<li>No Android Studio, gere o APK novamente (seção 4) e reinstale no celular. Instalar por cima mantém as anotações.</li>
+</ol>
+
+<h2>8. Mudar nome, ícone e identificação</h2>
+<ul>
+<li><b>Nome do app:</b> abra <code>android/app/src/main/res/values/strings.xml</code> e altere o texto de <code>app_name</code> e <code>title_activity_main</code>.</li>
+<li><b>Ícone:</b> no Android Studio, clique com o botão direito na pasta <code>app/res</code> &gt; <b>New &gt; Image Asset</b> e escolha sua imagem.</li>
+<li><b>Identificador:</b> o app usa <code>br.turma.agendaescolar</code>. Só mude se souber o que está fazendo, pois alterar isso faz o Android tratar como outro app.</li>
+</ul>
+
+<h2>9. Versão final assinada (opcional)</h2>
+<p>O <code>app-debug.apk</code> já funciona normalmente. Se quiser uma versão de lançamento assinada:</p>
+<ol>
+<li>Menu <b>Build &gt; Generate Signed App Bundle / APK</b>, escolha <b>APK</b> e clique em Next.</li>
+<li>Em <b>Create new</b>, crie uma chave (keystore): escolha um local, defina senhas e preencha seu nome.</li>
+<li>Escolha a variante <b>release</b> e finalize. O APK sai em <code>android/app/release/</code>.</li>
+</ol>
+<div class="box warn"><b>Guarde o arquivo da chave e as senhas.</b> Sem eles não é possível publicar atualizações do mesmo app.</div>
+
+<h2>10. Problemas comuns</h2>
+<table>
+<tr><th>Problema</th><th>O que fazer</th></tr>
+<tr><td>"SDK location not found"</td><td>Em <b>File &gt; Settings &gt; Languages &amp; Frameworks &gt; Android SDK</b>, copie o caminho de "Android SDK Location", ou deixe o Android Studio instalar o SDK quando sugerir.</td></tr>
+<tr><td>Pedido para instalar plataforma ou "Install missing SDK package"</td><td>Clique no link azul oferecido na mensagem de erro e aceite as licenças.</td></tr>
+<tr><td>Gradle sync falhou por internet</td><td>Verifique a conexão e clique em <b>File &gt; Sync Project with Gradle Files</b> para tentar de novo. Em redes de escola ou empresa, tente outra rede ou um hotspot do celular.</td></tr>
+<tr><td>Erro de versão do Java/JDK</td><td>Em <b>Settings &gt; Build, Execution, Deployment &gt; Build Tools &gt; Gradle</b>, em "Gradle JDK" escolha a opção <b>jbr</b> (a que vem junto do Android Studio).</td></tr>
+<tr><td>"Could not find ... node_modules/@capacitor/android"</td><td>A pasta <code>node_modules</code> precisa estar ao lado da pasta <code>android</code>. Extraia o zip completo de novo.</td></tr>
+<tr><td>Erros com caminho muito longo no Windows</td><td>Mova o projeto para uma pasta curta, como <code>C:\agenda</code>.</td></tr>
+<tr><td>App abre com tela branca</td><td>Confirme que o arquivo <code>android/app/src/main/assets/public/index.html</code> existe e não está vazio.</td></tr>
+<tr><td>Android bloqueia a instalação</td><td>Permita "Instalar apps desconhecidos" para o app que abriu o APK (seção 5).</td></tr>
+</table>
+
+<h2>11. Estrutura do projeto</h2>
+<pre>Agenda-Escolar-AndroidStudio/
+├─ www/index.html          ← a agenda (código original)
+├─ capacitor.config.json   ← nome e identificador do app
+├─ package.json
+├─ node_modules/           ← necessário para compilar, não apague
+└─ android/                ← ABRA ESTA PASTA no Android Studio
+   └─ app/src/main/assets/public/index.html  ← cópia usada pelo app</pre>
+
+<h2>12. Sobre os dados</h2>
+<ul>
+<li>As anotações ficam salvas no próprio aparelho e o app funciona sem internet.</li>
+<li>Desinstalar o app ou limpar os dados dele apaga as anotações. Antes, use <b>Compartilhar</b> e guarde o código em algum lugar como backup.</li>
+</ul>
+</body></html>

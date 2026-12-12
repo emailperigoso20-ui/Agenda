@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Agenda Escolar</string>
+    <string name="nav_today">Hoje</string>
+    <string name="nav_agenda">Agenda</string>
+    <string name="nav_schedule">Horários</string>
+    <string name="nav_notes">Notas</string>
+    <string name="action_share_import">Turma</string>
+    <string name="action_add">Adicionar</string>
+    <string name="action_save">Salvar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_delete">Excluir</string>
+    <string name="action_edit">Editar</string>
+    <string name="action_copy_code">Copiar código</string>
+    <string name="action_paste_code">Colar código</string>
+    <string name="share_chooser_title">Compartilhar agenda com a turma</string>
+</resources>

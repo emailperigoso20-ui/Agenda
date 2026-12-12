@@ -1,0 +1,6 @@
+{
+  "name": "Agenda Escolar",
+  "description": "Agenda escolar offline para organizar provas, trabalhos, tarefas, horários de aula e anotações, com compartilhamento e backup por código para a turma.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
